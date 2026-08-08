@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <p class="brand">Translate</p>
+        <p class="tagline">English into one or more languages.</p>
+      </header>
+
+      <main class="panel">
+        <label class="label" for="source-text">English text</label>
+        <textarea
+          id="source-text"
+          maxlength="500"
+          rows="5"
+          placeholder="Type something to translate…"
+        ></textarea>
+        <div class="meta">
+          <span id="char-count">0 / 500</span>
+        </div>
+
+        <p class="label">Target languages</p>
+        <div id="languages" class="languages" aria-label="Target languages"></div>
+
+        <button id="translate-btn" type="button">Translate</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <section id="results" class="results" hidden>
+          <div class="results-header">
+            <h2>Results</h2>
+            <button id="download-btn" class="secondary" type="button">
+              Download JSON
+            </button>
+          </div>
+          <div id="results-list"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
